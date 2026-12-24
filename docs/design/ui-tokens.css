@@ -1,0 +1,167 @@
+/* Krushi Kendra Retailer ERP — UI tokens & base primitives
+   Source: docs/design/krushi-kendra-ui-design.md (derived from design ui/ references)
+   Copy to frontend/src/styles/tokens.css and import in main.tsx. */
+
+:root {
+  /* Direction 01 "Refined" — primary app language */
+  --kk-canvas: #e8eee5;
+  --kk-surface: #ffffff;
+  --kk-surface-subtle: #f3f6f2;
+  --kk-surface-hover: #fafbf8;
+  --kk-border: #e3eade;
+  --kk-border-strong: #d3d7cd;
+  --kk-brand: #104320;
+  --kk-brand-hover: #0b3318;
+  --kk-brand-soft: #e8eee5;
+  --kk-ink: #12291b;
+  --kk-text: #3d4a3f;
+  --kk-muted: #5f6b5f;
+  --kk-decor: #808b80;
+
+  /* Status */
+  --kk-ok-bg: #e8eee5;
+  --kk-ok-fg: #104320;
+  --kk-warn-bg: #fbf4e4;
+  --kk-warn-fg: #8a5a0a;
+  --kk-danger-bg: #fdf0ee;
+  --kk-danger-fg: #9b3027;
+  --kk-info-bg: #eaf2f5;
+  --kk-info-fg: #24566b;
+
+  /* Direction 02 "Earth / Warm paper" — login hero, season strip, print forms */
+  --kk-paper: #ece5d7;
+  --kk-paper-cream: #fbf8f0;
+  --kk-paper-warm: #f3ebe2;
+  --kk-olive: #3e4420;
+  --kk-earth: #62605b;
+  --kk-olive-soft: #a8a173;
+
+  /* Typography */
+  --kk-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --kk-font-ui: 'Hanken Grotesk', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --kk-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --kk-sidebar-w: 240px;
+  --kk-topbar-h: 72px;
+  --kk-gutter: 24px;
+  --kk-gap: 20px;
+  --kk-radius-card: 12px;
+  --kk-radius-control: 8px;
+  --kk-radius-pill: 999px;
+  --kk-shadow-card: 0 1px 2px rgba(18, 41, 27, 0.04);
+  --kk-shadow-modal: 0 12px 32px rgba(18, 41, 27, 0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--kk-canvas);
+  color: var(--kk-text);
+  font-family: var(--kk-font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--kk-ink); margin: 0; font-weight: 600; }
+.kk-display { font-family: var(--kk-font-display); font-weight: 500; letter-spacing: -0.02em; }
+.kk-eyebrow {
+  font-family: var(--kk-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kk-muted);
+}
+.kk-num { font-family: var(--kk-font-display); font-size: 36px; line-height: 1.1; color: var(--kk-ink); font-variant-numeric: tabular-nums; }
+.kk-muted { color: var(--kk-muted); }
+
+.kk-card {
+  background: var(--kk-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius-card);
+  box-shadow: var(--kk-shadow-card);
+  padding: 20px;
+}
+.kk-card--paper { background: var(--kk-paper); border-color: #ded5c3; color: var(--kk-olive); }
+.kk-card--paper .kk-eyebrow { color: var(--kk-earth); }
+.kk-card--paper .kk-display { color: var(--kk-olive); }
+
+.kk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: var(--kk-radius-control);
+  border: 1px solid var(--kk-border-strong);
+  background: var(--kk-surface); color: var(--kk-ink);
+  font-family: var(--kk-font-ui); font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.kk-btn:hover { background: var(--kk-surface-hover); }
+.kk-btn--primary { background: var(--kk-brand); border-color: var(--kk-brand); color: #fff; }
+.kk-btn--primary:hover { background: var(--kk-brand-hover); }
+.kk-btn--ghost { border-color: transparent; background: transparent; }
+
+.kk-input, .kk-select {
+  min-height: 44px; width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--kk-border-strong);
+  border-radius: var(--kk-radius-control);
+  background: var(--kk-surface); color: var(--kk-ink);
+  font-family: var(--kk-font-ui); font-size: 14px;
+}
+.kk-input::placeholder { color: var(--kk-decor); }
+.kk-input:focus, .kk-select:focus, .kk-btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--kk-brand); outline-offset: 2px;
+}
+
+.kk-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: var(--kk-radius-pill);
+  font-family: var(--kk-font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.kk-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.kk-pill--ok { background: var(--kk-ok-bg); color: var(--kk-ok-fg); }
+.kk-pill--warn { background: var(--kk-warn-bg); color: var(--kk-warn-fg); }
+.kk-pill--danger { background: var(--kk-danger-bg); color: var(--kk-danger-fg); }
+.kk-pill--info { background: var(--kk-info-bg); color: var(--kk-info-fg); }
+
+.kk-table { width: 100%; border-collapse: collapse; }
+.kk-table th {
+  background: var(--kk-surface-subtle);
+  font-family: var(--kk-font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--kk-muted);
+  text-align: left; padding: 10px 14px;
+  border-bottom: 1px solid var(--kk-border);
+  position: sticky; top: 0;
+}
+.kk-table td { padding: 12px 14px; border-bottom: 1px solid var(--kk-border); color: var(--kk-text); }
+.kk-table tbody tr:hover { background: var(--kk-surface-hover); }
+.kk-table .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--kk-ink); font-weight: 600; }
+
+.kk-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: var(--kk-radius-control);
+  font-size: 13px; font-weight: 500;
+  border: 1px solid transparent;
+}
+.kk-banner--warn { background: var(--kk-warn-bg); color: var(--kk-warn-fg); border-color: #efdfbd; }
+.kk-banner--danger { background: var(--kk-danger-bg); color: var(--kk-danger-fg); border-color: #f0d5d0; }
+.kk-banner--info { background: var(--kk-info-bg); color: var(--kk-info-fg); border-color: #cfe2e9; }
+
+.kk-grid-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--kk-gap); }
+.kk-grid-main { display: grid; grid-template-columns: minmax(0, 8fr) minmax(260px, 4fr); gap: var(--kk-gap); }
+
+@media (max-width: 1100px) {
+  :root { --kk-sidebar-w: 68px; }
+  .kk-grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kk-grid-main { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #fff; }
+  .kk-no-print { display: none !important; }
+  .kk-invoice { background: var(--kk-paper-cream); color: var(--kk-olive); box-shadow: none; border: none; }
+}
