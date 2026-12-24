@@ -45,7 +45,7 @@ Notes:
 ## Step 1 — Get the code
 
 ```bash
-git clone https://github.com/jainkavya08/Krushi-kendra.git
+git clone https://github.com/vishalrajbhar09/Krushi-Kendra.git
 cd Krushi-kendra
 ```
 
