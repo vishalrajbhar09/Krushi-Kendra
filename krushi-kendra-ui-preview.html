@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Krushi Kendra — UI Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --kk-canvas:#e8eee5; --kk-surface:#fff; --kk-surface-subtle:#f3f6f2; --kk-surface-hover:#fafbf8;
+  --kk-border:#e3eade; --kk-border-strong:#d3d7cd; --kk-brand:#104320; --kk-brand-hover:#0b3318;
+  --kk-ink:#12291b; --kk-text:#3d4a3f; --kk-muted:#5f6b5f; --kk-decor:#808b80;
+  --kk-ok-bg:#e8eee5; --kk-ok-fg:#104320; --kk-warn-bg:#fbf4e4; --kk-warn-fg:#8a5a0a;
+  --kk-danger-bg:#fdf0ee; --kk-danger-fg:#9b3027; --kk-info-bg:#eaf2f5; --kk-info-fg:#24566b;
+  --kk-paper:#ece5d7; --kk-paper-cream:#fbf8f0; --kk-paper-warm:#f3ebe2;
+  --kk-olive:#3e4420; --kk-earth:#62605b; --kk-olive-soft:#a8a173;
+  --kk-font-display:'Fraunces',Georgia,serif; --kk-font-ui:'Hanken Grotesk','Inter','Noto Sans Devanagari',system-ui,sans-serif;
+  --kk-font-mono:'Geist Mono',ui-monospace,monospace;
+  --kk-sidebar-w:240px; --kk-topbar-h:72px; --kk-gutter:24px; --kk-gap:20px;
+  --kk-radius-card:12px; --kk-radius-control:8px;
+  --kk-shadow-card:0 1px 2px rgba(18,41,27,.04);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--kk-canvas);color:var(--kk-text);font-family:var(--kk-font-ui);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--kk-ink);margin:0;font-weight:600}
+.kk-display{font-family:var(--kk-font-display);font-weight:500;letter-spacing:-.02em}
+.kk-eyebrow{font-family:var(--kk-font-mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--kk-muted)}
+.kk-num{font-family:var(--kk-font-display);font-size:36px;line-height:1.1;color:var(--kk-ink);font-variant-numeric:tabular-nums}
+.kk-muted{color:var(--kk-muted)}
+.kk-card{background:var(--kk-surface);border:1px solid var(--kk-border);border-radius:var(--kk-radius-card);box-shadow:var(--kk-shadow-card);padding:20px}
+.kk-card--paper{background:var(--kk-paper);border-color:#ded5c3;color:var(--kk-olive)}
+.kk-card--paper .kk-eyebrow{color:var(--kk-earth)}
+.kk-card--paper .kk-display{color:var(--kk-olive)}
+.kk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--kk-radius-control);border:1px solid var(--kk-border-strong);background:var(--kk-surface);color:var(--kk-ink);font-family:var(--kk-font-ui);font-size:13px;font-weight:600;cursor:pointer}
+.kk-btn:hover{background:var(--kk-surface-hover)}
+.kk-btn--primary{background:var(--kk-brand);border-color:var(--kk-brand);color:#fff}
+.kk-btn--primary:hover{background:var(--kk-brand-hover)}
+.kk-btn--sm{min-height:32px;padding:0 10px;font-size:12px}
+.kk-input,.kk-select{min-height:44px;width:100%;padding:0 12px;border:1px solid var(--kk-border-strong);border-radius:var(--kk-radius-control);background:var(--kk-surface);color:var(--kk-ink);font-family:var(--kk-font-ui);font-size:14px}
+.kk-input::placeholder{color:var(--kk-decor)}
+.kk-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-family:var(--kk-font-mono);font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.kk-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.kk-pill--ok{background:var(--kk-ok-bg);color:var(--kk-ok-fg)}
+.kk-pill--warn{background:var(--kk-warn-bg);color:var(--kk-warn-fg)}
+.kk-pill--danger{background:var(--kk-danger-bg);color:var(--kk-danger-fg)}
+.kk-pill--info{background:var(--kk-info-bg);color:var(--kk-info-fg)}
+.kk-table{width:100%;border-collapse:collapse}
+.kk-table th{background:var(--kk-surface-subtle);font-family:var(--kk-font-mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--kk-muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--kk-border)}
+.kk-table td{padding:11px 14px;border-bottom:1px solid var(--kk-border);color:var(--kk-text)}
+.kk-table tbody tr:hover{background:var(--kk-surface-hover)}
+.kk-table .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--kk-ink);font-weight:600}
+.kk-banner{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:var(--kk-radius-control);font-size:13px;font-weight:500;border:1px solid transparent;margin-bottom:20px}
+.kk-banner--warn{background:var(--kk-warn-bg);color:var(--kk-warn-fg);border-color:#efdfbd}
+.kk-banner--danger{background:var(--kk-danger-bg);color:var(--kk-danger-fg);border-color:#f0d5d0}
+.kk-banner--info{background:var(--kk-info-bg);color:var(--kk-info-fg);border-color:#cfe2e9}
+.kk-grid-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--kk-gap)}
+.kk-grid-main{display:grid;grid-template-columns:minmax(0,8fr) minmax(260px,4fr);gap:var(--kk-gap)}
+.kk-stack{display:flex;flex-direction:column;gap:var(--kk-gap)}
+.kk-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kk-head{margin-bottom:20px}
+.kk-head h1{font-family:var(--kk-font-display);font-size:30px;font-weight:500}
+
+/* Shell */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:var(--kk-sidebar-w);flex:0 0 var(--kk-sidebar-w);background:var(--kk-surface);border-right:1px solid var(--kk-border);display:flex;flex-direction:column;padding:22px 14px 16px;position:sticky;top:0;height:100vh}
+.brand{padding:0 10px 24px}
+.brand-name{font-family:var(--kk-font-display);font-size:20px;color:var(--kk-brand);font-weight:600;letter-spacing:-.02em}
+.nav-label{padding:8px 10px 6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;min-height:40px;padding:0 10px;border-radius:8px;color:var(--kk-text);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer}
+.nav a:hover{background:var(--kk-surface-subtle)}
+.nav a.active{background:var(--kk-brand-soft);color:var(--kk-brand);font-weight:600}
+.nav a .ico{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.6;border-radius:3px}
+.nav a.active .ico{stroke:var(--kk-brand)}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--kk-border);padding:14px 10px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--kk-muted)}
+.sidebar-foot a{color:var(--kk-muted);text-decoration:none;cursor:pointer}
+.sidebar-foot a:hover{color:var(--kk-brand)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:var(--kk-topbar-h);background:var(--kk-surface);border-bottom:1px solid var(--kk-border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:18px;position:sticky;top:0;z-index:5}
+.greeting{font-family:var(--kk-font-display);font-size:20px;color:var(--kk-ink);font-weight:500}
+.top-search{max-width:360px;flex:1}
+.top-actions{display:flex;align-items:center;gap:10px}
+.bell{position:relative;width:42px;height:42px;border:1px solid var(--kk-border);border-radius:8px;background:var(--kk-surface);display:grid;place-items:center;cursor:pointer;color:var(--kk-ink)}
+.bell .dot{position:absolute;top:7px;right:7px;background:var(--kk-danger-fg);color:#fff;font-family:var(--kk-font-mono);font-size:9px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center}
+.content{padding:26px 28px 44px;max-width:1440px;width:100%;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+
+/* Charts / mini visuals */
+.bar-row{display:grid;grid-template-columns:76px 1fr 72px;align-items:center;gap:12px;margin:10px 0;font-size:12px}
+.bar-track{height:10px;background:var(--kk-surface-subtle);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--kk-brand)}
+.bar-fill.upi{background:#56806a}.bar-fill.udhaar{background:var(--kk-olive-soft)}
+.share-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--kk-border)}
+.share-row:last-child{border-bottom:0}
+.season-line{width:100%;height:54px;margin-top:10px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--kk-border)}
+.task:last-child{border-bottom:0}
+.task .check{width:16px;height:16px;border:1.5px solid var(--kk-border-strong);border-radius:4px;margin-top:2px;flex:0 0 16px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--kk-border);margin-bottom:16px}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-family:var(--kk-font-ui);font-size:13px;font-weight:600;color:var(--kk-muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.active{color:var(--kk-brand);border-bottom-color:var(--kk-brand)}
+.pills-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cat{border:1px solid var(--kk-border-strong);background:var(--kk-surface);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--kk-text);cursor:pointer}
+.cat.active{background:var(--kk-brand);border-color:var(--kk-brand);color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prod{border:1px solid var(--kk-border);border-radius:10px;padding:12px;background:var(--kk-surface);cursor:pointer}
+.prod:hover{border-color:var(--kk-brand)}
+.prod--disabled{opacity:.45;cursor:not-allowed;background:var(--kk-surface-subtle)}
+.prod-name{font-weight:600;color:var(--kk-ink);font-size:13px}
+.prod-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.pos-grid{display:grid;grid-template-columns:minmax(230px,3fr) minmax(320px,5fr) minmax(250px,3.2fr);gap:var(--kk-gap);align-items:start}
+.split-row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:8px 0}
+.totals{border-top:1px solid var(--kk-border);margin-top:14px;padding-top:12px}
+.totals-line{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
+.totals-line.grand{font-family:var(--kk-font-display);font-size:22px;color:var(--kk-ink);font-weight:600;padding-top:8px}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:45% 55%;background:var(--kk-surface)}
+.login-hero{background:var(--kk-paper);color:var(--kk-olive);padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.login-hero h1{font-family:var(--kk-font-display);font-size:48px;line-height:1.05;color:var(--kk-olive);font-weight:500;letter-spacing:-.03em}
+.login-form{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card{width:100%;max-width:380px}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--kk-ink)}
+.mini-note{font-size:11px;color:var(--kk-muted);margin-top:6px}
+.automation{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--kk-border)}
+.automation:last-child{border-bottom:0}
+.toggle{width:38px;height:22px;border-radius:999px;background:var(--kk-border-strong);position:relative;flex:0 0 38px;cursor:pointer}
+.toggle.on{background:var(--kk-brand)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.toggle.on::after{left:19px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--kk-brand);color:#fff;display:grid;place-items:center;font-family:var(--kk-font-display);font-size:14px}
+.stepper{display:flex;gap:6px;align-items:center}
+.stepper .s{width:26px;height:26px;border-radius:50%;border:1px solid var(--kk-border-strong);display:grid;place-items:center;font-family:var(--kk-font-mono);font-size:10px;color:var(--kk-muted)}
+.stepper .s.done{background:var(--kk-brand);border-color:var(--kk-brand);color:#fff}
+.spec-bar{background:var(--kk-olive);color:var(--kk-paper);font-family:var(--kk-font-mono);font-size:10px;letter-spacing:.06em;padding:7px 16px;display:flex;justify-content:space-between}
+.spec-bar b{color:#f0d9a8;font-weight:500}
+@media(max-width:1180px){.pos-grid{grid-template-columns:1fr 1fr}.kk-grid-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-grid-main{grid-template-columns:1fr}}
+@media(max-width:860px){:root{--kk-sidebar-w:68px}.brand-name,.nav a span,.nav-label,.sidebar-foot span{display:none}.pos-grid{grid-template-columns:1fr}.login-wrap{grid-template-columns:1fr}.login-hero{display:none}}
+</style>
+</head>
+<body>
+
+<!-- THIS IS A STATIC DESIGN PREVIEW: token source docs/design/ui-tokens.css, spec docs/design/krushi-kendra-ui-design.md -->
+<div class="spec-bar" id="specBar"><span>KRUSHI KENDRA · UI DESIGN PREVIEW · DIRECTION 01 REFINED + DIRECTION 02 EARTH</span><span><b>CLICK SIDEBAR ITEMS TO SWITCH SCREENS</b> · 240px sidebar / 72px topbar / Fraunces · Hanken Grotesk · Geist Mono</span></div>
+
+<!-- LOGIN VIEW -->
+<div class="view" id="v-login">
+  <div class="login-wrap">
+    <div class="login-hero">
+      <div>
+        <div class="kk-eyebrow" style="color:var(--kk-earth)">CONNECTED AGRICULTURE · SHARED PROSPERITY</div>
+        <h1 style="margin-top:26px">Krushi<br/>Kendra</h1>
+        <p style="max-width:330px;color:var(--kk-earth);margin-top:14px">Retailer ERP &amp; multi-brand marketplace. GST billing, FEFO stock and farmer Udhaar — calm, fast, offline-ready.</p>
+      </div>
+      <svg class="season-line" viewBox="0 0 360 54" fill="none" stroke="#a8a173" stroke-width="1.5">
+        <path d="M0 44 C50 40 70 14 120 22 S200 46 250 26 S320 8 360 14"/>
+        <circle cx="120" cy="22" r="3" fill="#3e4420"/><circle cx="250" cy="26" r="3" fill="#3e4420"/>
+      </svg>
+      <div class="kk-eyebrow" style="color:var(--kk-earth)">STANDALONE SHOP · shop_1 · INFINTYFREE PHP + MYSQL</div>
+    </div>
+    <div class="login-form">
+      <div class="login-card">
+        <div class="kk-eyebrow">SHOP LOGIN</div>
+        <h1 style="margin:8px 0 6px">Welcome back</h1>
+        <p class="kk-muted" style="margin:0 0 28px">Sign in to your shop to continue billing.</p>
+        <div class="field"><label>Username</label><input class="kk-input" value="owner"/></div>
+        <div class="field"><label>Password</label><input class="kk-input" type="password" value="••••••••"/></div>
+        <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 24px">
+          <span class="kk-eyebrow">LANGUAGE</span>
+          <div><button class="kk-btn kk-btn--sm">हिंदी</button> <button class="kk-btn kk-btn--sm kk-btn--primary">English</button></div>
+        </div>
+        <button class="kk-btn kk-btn--primary" style="width:100%" onclick="go('dashboard')">Sign in</button>
+        <p class="mini-note">Per-shop credentials · shopId-isolated data · free SSL</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="shell" id="appShell">
+  <aside class="sidebar kk-no-print">
+    <div class="brand">
+      <div class="brand-name">Krushi Kendra</div>
+      <div class="kk-eyebrow" style="margin-top:2px">RETAILER ERP</div>
+    </div>
+    <div class="nav-label kk-eyebrow">MENU</div>
+    <nav class="nav" id="nav">
+      <a data-go="dashboard" class="active"><svg class="ico" viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7"/><rect x="11" y="2" width="7" height="7"/><rect x="2" y="11" width="7" height="7"/><rect x="11" y="11" width="7" height="7"/></svg><span>Dashboard</span></a>
+      <a data-go="pos"><svg class="ico" viewBox="0 0 20 20"><path d="M4 2h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L4 18z"/><path d="M7 6h6M7 10h6"/></svg><span>POS Billing</span></a>
+      <a data-go="inventory"><svg class="ico" viewBox="0 0 20 20"><path d="M10 2l8 4-8 4-8-4z"/><path d="M2 10l8 4 8-4M2 14l8 4 8-4"/></svg><span>Inventory</span></a>
+      <a data-go="farmers"><svg class="ico" viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><path d="M2 17c0-3 2-5 5-5s5 2 5 5"/><path d="M14 7a3 3 0 110 6M14 14c2 0 4 1 4 3"/></svg><span>Farmers &amp; Udhaar</span></a>
+      <a data-go="purchase"><svg class="ico" viewBox="0 0 20 20"><path d="M2 5h10v9H2zM12 8h4l2 3v3h-6z"/><circle cx="5" cy="16" r="1.5"/><circle cx="15" cy="16" r="1.5"/></svg><span>Purchase &amp; GRN</span></a>
+      <a data-go="reports"><svg class="ico" viewBox="0 0 20 20"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7"/></svg><span>Reports</span></a>
+      <a data-go="automations"><svg class="ico" viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 8-10h-5z"/></svg><span>Automations</span></a>
+      <a data-go="voice"><svg class="ico" viewBox="0 0 20 20"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 10a6 6 0 0012 0M10 16v2"/></svg><span>Voice Enquiry</span></a>
+      <a data-go="ministore"><svg class="ico" viewBox="0 0 20 20"><path d="M3 7h14l-1 11H4zM2 7l2-4h12l2 4"/></svg><span>Mini-Store</span></a>
+      <a data-go="backup"><svg class="ico" viewBox="0 0 20 20"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5z"/></svg><span>Backup</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <a onclick="go('login')">Help &amp; 7-Step Tour</a>
+      <a>EN | हिंदी</a>
+      <a onclick="go('login')">Logout</a>
+      <div class="kk-eyebrow" style="margin-top:6px">shop_1 · STANDALONE</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar kk-no-print">
+      <div>
+        <div class="kk-eyebrow" id="todayLabel">WED 23 DEC 2026 · KRUSHI KENDRA</div>
+        <div class="greeting">Good afternoon, Kavya</div>
+      </div>
+      <div class="top-search"><input class="kk-input" placeholder="Search products, batches, farmers, bills…  [F2]" style="background:var(--kk-surface-subtle)"/></div>
+      <div class="top-actions">
+        <span class="kk-pill kk-pill--warn" id="offlineBadge" style="display:none">Offline Safe · Cash/UPI</span>
+        <button class="kk-btn kk-btn--sm" id="netToggle" onclick="toggleOffline()">Simulate offline</button>
+        <button class="kk-btn kk-btn--sm">हिंदी</button>
+        <button class="bell" onclick="go('dashboard')" title="Alerts"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8a5 5 0 0110 0c0 4 2 5 2 5H3s2-1 2-5M8 16a2 2 0 004 0"/></svg><span class="dot">7</span></button>
+        <button class="kk-btn kk-btn--primary" onclick="go('pos')">+ New Bill</button>
+        <div class="avatar">KK</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="v-dashboard">
+        <div class="kk-head"><div class="kk-eyebrow">OVERVIEW</div><h1>Today at the counter</h1></div>
+        <div class="kk-grid-kpi">
+          <div class="kk-card"><div class="kk-eyebrow">TODAY'S SALES</div><div class="kk-num">₹18,450</div><div class="kk-muted" style="font-size:12px;margin-top:6px">37 bills · +12% vs yesterday</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">CASH / UPI / UDHAAR</div><div class="kk-num">₹11,200</div><div class="kk-muted" style="font-size:12px;margin-top:6px">UPI ₹5,400 · Udhaar ₹1,850</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">EXPIRY ALERTS</div><div class="kk-num">7</div><div class="kk-muted" style="font-size:12px;margin-top:6px">2 expired · 5 ≤45 days</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">PENDING UDHAAR</div><div class="kk-num">₹24,600</div><div class="kk-muted" style="font-size:12px;margin-top:6px">1 farmer on Credit Hold</div></div>
+        </div>
+        <div class="kk-grid-main" style="margin-top:20px">
+          <div class="kk-stack">
+            <div class="kk-card">
+              <div class="kk-row"><div><div class="kk-eyebrow">PAYMENT MIX · TODAY</div><h3 style="margin-top:4px">Cash, UPI &amp; Udhaar</h3></div><span class="kk-eyebrow">37 BILLS</span></div>
+              <div style="margin-top:16px">
+                <div class="bar-row"><span>Cash</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><b class="num" style="text-align:right">₹11,200</b></div>
+                <div class="bar-row"><span>UPI</span><div class="bar-track"><div class="bar-fill upi" style="width:29%"></div></div><b class="num" style="text-align:right">₹5,400</b></div>
+                <div class="bar-row"><span>Udhaar</span><div class="bar-track"><div class="bar-fill udhaar" style="width:10%"></div></div><b class="num" style="text-align:right">₹1,850</b></div>
+              </div>
+            </div>
+            <div class="kk-card">
+              <div class="kk-row"><div><div class="kk-eyebrow">CATEGORY SHARE</div><h3 style="margin-top:4px">This month</h3></div><button class="kk-btn kk-btn--sm" onclick="go('reports')">View report →</button></div>
+              <div style="margin-top:10px">
+                <div class="share-row"><span>Fertilizers</span><span class="num">42% · ₹96,400</span></div>
+                <div class="share-row"><span>Seeds</span><span class="num">31% · ₹71,100</span></div>
+                <div class="share-row"><span>Pesticides</span><span class="num">18% · ₹41,300</span></div>
+                <div class="share-row"><span>Bio-Stimulants</span><span class="num">9% · ₹20,600</span></div>
+              </div>
+            </div>
+            <div class="kk-card">
+              <div class="kk-row"><div><div class="kk-eyebrow">TODAY'S TASKS</div><h3 style="margin-top:4px">Generated on request</h3></div><button class="kk-btn kk-btn--sm" onclick="go('automations')">Automations</button></div>
+              <div style="margin-top:6px">
+                <div class="task"><div class="check"></div><div><b>Confirm 3 new Mini-Store orders</b><div class="kk-muted" style="font-size:12px">FCFA-equivalent → ₹4,120 to confirm</div></div></div>
+                <div class="task"><div class="check"></div><div><b>Record ₹500 repayment — Rameshwar</b><div class="kk-muted" style="font-size:12px">Clears Credit Hold on ₹1,000 limit</div></div></div>
+                <div class="task"><div class="check"></div><div><b>Verify GRN for PO-204 · Urea 45 kg</b><div class="kk-muted" style="font-size:12px">Batch &amp; expiry required before stock adds</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="kk-stack">
+            <div class="kk-card kk-card--paper">
+              <div class="kk-eyebrow">MARKET &amp; SEASON · RABI</div>
+              <div class="kk-display" style="font-size:28px;margin-top:8px">29°C</div>
+              <div style="font-size:12px;color:var(--kk-earth)">Partly cloudy · 2% rain likely Sat–Sun</div>
+              <svg class="season-line" viewBox="0 0 260 50" fill="none" stroke="#a8a173" stroke-width="1.5"><path d="M0 42 C40 38 60 12 100 22 S170 44 210 20 S245 10 260 14"/></svg>
+              <div class="kk-eyebrow" style="margin-top:6px">UREA DEMAND RISING · +8% THIS WEEK</div>
+            </div>
+            <div class="kk-card">
+              <div class="kk-row"><div class="kk-eyebrow">NEAR EXPIRY ≤45 DAYS</div><button class="kk-btn kk-btn--sm" onclick="go('inventory')">View all</button></div>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:12px">
+                <div class="kk-row"><span><b>Neem Oil 1L</b><br/><span class="kk-muted mono">B-118 · 12 days</span></span><span class="kk-pill kk-pill--warn">8 units</span></div>
+                <div class="kk-row"><span><b>Bio-Grow 250ml</b><br/><span class="kk-muted mono">B-121 · 29 days</span></span><span class="kk-pill kk-pill--warn">14 units</span></div>
+                <div class="kk-row"><span><b>DSW Adept</b><br/><span class="kk-muted mono">B-102 · EXPIRED</span></span><span class="kk-pill kk-pill--danger">Blocked</span></div>
+              </div>
+            </div>
+            <div class="kk-card">
+              <div class="kk-eyebrow">CREDIT HOLD</div>
+              <div class="kk-display" style="font-size:24px;margin:8px 0">1 farmer</div>
+              <div style="font-size:12px">Rameshwar Yadav · ₹1,000 / ₹1,000</div>
+              <button class="kk-btn kk-btn--sm" style="margin-top:12px" onclick="go('farmers')">Open ledger →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POS -->
+      <section class="view" id="v-pos">
+        <div class="kk-head"><div class="kk-eyebrow">COUNTER · F9 QUICK BILL</div><h1>POS Billing</h1></div>
+        <div class="kk-banner kk-banner--warn" id="offlineBanner" style="display:none"><b>Offline Safe — Cash / UPI only.</b><span>Udhaar &amp; Card disabled. Bills queue locally with client_bill_id and replay once on reconnect.</span><span class="kk-pill kk-pill--warn" style="margin-left:auto">2 queued</span></div>
+        <div class="kk-banner kk-banner--info"><b>GST invoice · FEFO enabled.</b><span>Expired batches are blocked automatically. Near-expiry ≤45 days are allocated first.</span></div>
+        <div class="pos-grid">
+          <div class="kk-card">
+            <div class="kk-eyebrow">PRODUCTS · F2 BARCODE</div>
+            <input class="kk-input" style="margin:10px 0 14px" placeholder="Scan barcode or search…"/>
+            <div class="pills-row"><button class="cat active">All</button><button class="cat">Seeds</button><button class="cat">Fertilizers</button><button class="cat">Pesticides</button></div>
+            <div class="prod-grid">
+              <div class="prod" onclick="addLine()"><div class="prod-name">Urea 45 kg</div><div class="prod-meta"><span class="kk-eyebrow">₹265 / KG</span><span class="kk-pill kk-pill--ok">210 kg</span></div></div>
+              <div class="prod" onclick="addLine()"><div class="prod-name">DAP 50 kg</div><div class="prod-meta"><span class="kk-eyebrow">₹1,350 / BAG</span><span class="kk-pill kk-pill--ok">64 bags</span></div></div>
+              <div class="prod" onclick="addLine()"><div class="prod-name">Neem Oil 1L</div><div class="prod-meta"><span class="kk-eyebrow">₹320</span><span class="kk-pill kk-pill--warn">12 days</span></div></div>
+              <div class="prod prod--disabled" title="Expired batch blocked"><div class="prod-name">DSW Adept</div><div class="prod-meta"><span class="kk-eyebrow">EXPIRED</span><span class="kk-pill kk-pill--danger">Blocked</span></div></div>
+              <div class="prod" onclick="addLine()"><div class="prod-name">Tomato Hybrid Seed</div><div class="prod-meta"><span class="kk-eyebrow">₹480 / 10g</span><span class="kk-pill kk-pill--ok">38 pkt</span></div></div>
+              <div class="prod" onclick="addLine()"><div class="prod-name">Bio-Grow 250ml</div><div class="prod-meta"><span class="kk-eyebrow">₹195</span><span class="kk-pill kk-pill--warn">29 days</span></div></div>
+            </div>
+            <div class="kk-eyebrow" style="margin-top:16px">+ QUICK ADD FARMER WITHOUT LEAVING POS</div>
+          </div>
+          <div class="kk-card">
+            <div class="kk-row"><div class="kk-eyebrow">BILL · KK-2026-000123</div><button class="kk-btn kk-btn--sm">Clear</button></div>
+            <table class="kk-table" style="margin-top:12px">
+              <thead><tr><th>Product / Batch</th><th>Expiry</th><th>Qty</th><th class="num">Rate</th><th class="num">GST</th><th class="num">Amount</th></tr></thead>
+              <tbody id="billRows">
+                <tr><td><b>Urea 45 kg</b><br/><span class="kk-eyebrow">B-204 · FEFO</span></td><td>15 Mar 2027</td><td>2</td><td class="num">₹265</td><td class="num">5%</td><td class="num">₹556.50</td></tr>
+                <tr><td><b>Neem Oil 1L</b><br/><span class="kk-eyebrow">B-118 · FEFO</span></td><td>4 Jan 2027</td><td>1</td><td class="num">₹320</td><td class="num">5%</td><td class="num">₹336.00</td></tr>
+              </tbody>
+            </table>
+            <div class="kk-muted" style="font-size:12px;margin-top:10px">Batch picker: choose another unexpired batch · expired batches never listed</div>
+            <div class="totals">
+              <div class="totals-line"><span>Subtotal</span><span>₹850.00</span></div>
+              <div class="totals-line"><span>GST (5%)</span><span>₹42.50</span></div>
+              <div class="totals-line grand"><span>Total</span><span>₹892.50</span></div>
+            </div>
+          </div>
+          <div class="kk-card">
+            <div class="kk-eyebrow">SPLIT PAYMENT</div>
+            <div class="split-row"><span class="kk-eyebrow">CASH</span><input class="kk-input" value="500"/></div>
+            <div class="split-row"><span class="kk-eyebrow">UPI REF</span><input class="kk-input" placeholder="UPI123456"/></div>
+            <div class="split-row"><span class="kk-eyebrow">UDHAAR</span><input class="kk-input" id="udhaarInput" value="392.50"/></div>
+            <div class="kk-muted" style="font-size:11px;margin:8px 0 14px">Farmer: Rameshwar Yadav · Limit ₹1,000 · Balance ₹900 <span class="kk-pill kk-pill--danger" style="margin-left:4px">Credit Hold</span></div>
+            <button class="kk-btn kk-btn--primary" style="width:100%" onclick="saveBill()">F9 · Save &amp; Print</button>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="kk-btn kk-btn--sm" style="flex:1">A4 + 80 mm Preview</button>
+              <button class="kk-btn kk-btn--sm" style="flex:1">WhatsApp draft ↗</button>
+            </div>
+            <div class="kk-banner kk-banner--danger" style="margin:14px 0 0;font-size:11px;padding:9px 11px"><b>409 credit_hold</b> — reject or record repayment before saving.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section class="view" id="v-inventory">
+        <div class="kk-head"><div class="kk-eyebrow">STOCK · BATCH · FEFO</div><h1>Inventory</h1></div>
+        <div class="tabs"><button class="active">Products</button><button>Batches</button><button>Movements</button></div>
+        <div class="kk-grid-kpi" style="margin-bottom:20px">
+          <div class="kk-card"><div class="kk-eyebrow">PRODUCTS</div><div class="kk-num">148</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">ACTIVE BATCHES</div><div class="kk-num">312</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">NEAR EXPIRY ≤45D</div><div class="kk-num">5</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">EXPIRED · BLOCKED</div><div class="kk-num" style="color:var(--kk-danger-fg)">2</div></div>
+        </div>
+        <div class="kk-card">
+          <div class="kk-row" style="margin-bottom:14px"><div><div class="kk-eyebrow">BATCH LEDGER</div><h3 style="margin-top:4px">Expiry &amp; quantity by batch</h3></div><div style="display:flex;gap:8px"><button class="kk-btn kk-btn--sm">Import CSV</button><button class="kk-btn kk-btn--sm">Download template</button><button class="kk-btn kk-btn--sm kk-btn--primary">+ Opening Stock</button></div></div>
+          <table class="kk-table">
+            <thead><tr><th>Product</th><th>Batch No</th><th>Expiry</th><th class="num">Qty</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><b>Urea 45 kg</b> · SKU UREA45</td><td class="kk-eyebrow">B-204</td><td>15 Mar 2027</td><td class="num">210 kg</td><td><span class="kk-pill kk-pill--ok">Healthy</span></td><td><button class="kk-btn kk-btn--sm">Adjust (reason)</button></td></tr>
+              <tr><td><b>Neem Oil 1L</b></td><td class="kk-eyebrow">B-118</td><td>4 Jan 2027</td><td class="num">8 units</td><td><span class="kk-pill kk-pill--warn">Near expiry 12d</span></td><td><button class="kk-btn kk-btn--sm">Adjust (reason)</button></td></tr>
+              <tr><td><b>Bio-Grow 250ml</b></td><td class="kk-eyebrow">B-121</td><td>21 Jan 2027</td><td class="num">14 units</td><td><span class="kk-pill kk-pill--warn">Near expiry 29d</span></td><td><button class="kk-btn kk-btn--sm">Adjust (reason)</button></td></tr>
+              <tr><td><b>DSW Adept</b></td><td class="kk-eyebrow">B-102</td><td>10 Dec 2026</td><td class="num">6 units</td><td><span class="kk-pill kk-pill--danger">Expired · Blocked</span></td><td><button class="kk-btn kk-btn--sm">Audit</button></td></tr>
+            </tbody>
+          </table>
+          <div class="mini-note">Every manual adjustment requires a written reason (≥5 chars) and writes an immutable audit_log row. CSV import is staged and all-or-nothing (≤5 MB / 5,000 rows).</div>
+        </div>
+      </section>
+
+      <!-- FARMERS -->
+      <section class="view" id="v-farmers">
+        <div class="kk-head"><div class="kk-eyebrow">CRM · UDHAAR LEDGER</div><h1>Farmers &amp; Udhaar</h1></div>
+        <div class="kk-grid-main">
+          <div class="kk-stack">
+            <div class="kk-card" style="padding:0;overflow:hidden">
+              <table class="kk-table">
+                <thead><tr><th>Farmer</th><th>Village</th><th class="num">Udhaar</th><th class="num">Limit</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr style="background:var(--kk-brand-soft)"><td><b>Rameshwar Yadav</b><br/><span class="kk-muted">98765 43210</span></td><td>Kheda</td><td class="num">₹1,000</td><td class="num">₹1,000</td><td><span class="kk-pill kk-pill--danger">Credit Hold</span></td></tr>
+                  <tr><td><b>Sita Devi</b><br/><span class="kk-muted">98111 22334</span></td><td>Pipalgaon</td><td class="num">₹2,400</td><td class="num">₹5,000</td><td><span class="kk-pill kk-pill--ok">Active</span></td></tr>
+                  <tr><td><b>Mahesh Patil</b><br/><span class="kk-muted">98222 44556</span></td><td>Wagholi</td><td class="num">₹800</td><td class="num">₹3,000</td><td><span class="kk-pill kk-pill--ok">Active</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="kk-card">
+              <div class="kk-row"><div><div class="kk-eyebrow">LEDGER · RAMESHWAR YADAV</div><h3 style="margin-top:4px">Recent entries</h3></div><button class="kk-btn kk-btn--sm kk-btn--primary">+ Repayment (Cash/UPI)</button></div>
+              <table class="kk-table" style="margin-top:12px">
+                <thead><tr><th>Date</th><th>Ref</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead>
+                <tbody>
+                  <tr><td>23 Dec</td><td>KK-2026-000121</td><td class="num">₹400</td><td class="num">—</td><td class="num">₹1,000</td></tr>
+                  <tr><td>20 Dec</td><td>Cash repayment</td><td class="num">—</td><td class="num">₹300</td><td class="num">₹600</td></tr>
+                  <tr><td>18 Dec</td><td>KK-2026-000098</td><td class="num">₹900</td><td class="num">—</td><td class="num">₹900</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="kk-stack">
+            <div class="kk-card"><div class="kk-eyebrow">OUTSTANDING UDHAAR</div><div class="kk-num">₹24,600</div><div class="kk-muted" style="font-size:12px;margin-top:6px">18 farmers · 1 Credit Hold</div></div>
+            <div class="kk-card"><div class="kk-eyebrow">CONSENT-GATED REMINDER</div><h3 style="margin:6px 0">WhatsApp draft</h3><p class="kk-muted" style="font-size:12px">Owner taps Send in WhatsApp — no server-to-server messages on InfinityFree.</p><button class="kk-btn kk-btn--sm">Open wa.me draft ↗</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PURCHASE -->
+      <section class="view" id="v-purchase">
+        <div class="kk-head"><div class="kk-eyebrow">MULTI-BRAND B2B · GRN-GATED STOCK</div><h1>Purchase &amp; GRN</h1></div>
+        <div class="kk-card" style="margin-bottom:20px">
+          <div class="kk-row"><div><div class="kk-eyebrow">NEUTRAL SUPPLIER COMPARISON · UREA 45 KG</div><h3 style="margin-top:4px">Lowest landed cost first · all brands visible</h3></div><span class="kk-pill kk-pill--info">Read-only suggestions</span></div>
+          <table class="kk-table" style="margin-top:12px">
+            <thead><tr><th>Supplier / Brand</th><th class="num">Price / bag</th><th class="num">MOQ</th><th class="num">Freight</th><th class="num">Landed</th><th>Flag</th></tr></thead>
+            <tbody>
+              <tr><td><b>Company Direct Depot</b> · Krushi Urea</td><td class="num">₹1,240</td><td class="num">20</td><td class="num">₹400</td><td class="num">₹1,260</td><td><span class="kk-pill kk-pill--ok">Company Depot</span></td></tr>
+              <tr><td><b>Shree Agro Distributors</b> · Neem Gold</td><td class="num">₹1,255</td><td class="num">10</td><td class="num">₹250</td><td class="num">₹1,280</td><td><span class="kk-pill kk-pill--info">Distributor</span></td></tr>
+              <tr><td><b>GreenField Traders</b> · fieldPRO</td><td class="num">₹1,230</td><td class="num">25</td><td class="num">₹900</td><td class="num">₹1,266</td><td><span class="kk-pill kk-pill--info">Distributor</span></td></tr>
+            </tbody>
+          </table>
+          <div class="mini-note">Smart suggestions never auto-order. POs are created as draft and submitted by the owner.</div>
+        </div>
+        <div class="kk-card">
+          <div class="kk-row"><div><div class="kk-eyebrow">PO-204 · RECEIVE GRN</div><h3 style="margin-top:4px">Stock is added only after verification</h3></div><button class="kk-btn kk-btn--sm kk-btn--primary">Verify GRN</button></div>
+          <div class="mini-note">GRN validates batch_no, valid future expiry_date and received_qty &gt; 0 in one transaction; invalid line → 422 invalid_grn_line, stock unchanged.</div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="v-reports">
+        <div class="kk-head"><div class="kk-row"><div><div class="kk-eyebrow">FINANCIALS · DEC 2026</div><h1>Reports</h1></div><div><button class="kk-btn kk-btn--sm">From 01 Dec</button> <button class="kk-btn kk-btn--sm">To 23 Dec</button> <button class="kk-btn kk-btn--sm kk-btn--primary">Export CSV</button></div></div></div>
+        <div class="kk-grid-kpi">
+          <div class="kk-card"><div class="kk-eyebrow">NET SALES</div><div class="kk-num">₹2,29,400</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">EST. GROSS MARGIN</div><div class="kk-num">₹54,800</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">OPERATING PROFIT</div><div class="kk-num">₹46,200</div><div class="kk-muted" style="font-size:12px">After ₹8,600 expenses</div></div>
+          <div class="kk-card"><div class="kk-eyebrow">OUTSTANDING UDHAAR</div><div class="kk-num">₹24,600</div></div>
+        </div>
+        <div class="kk-grid-main" style="margin-top:20px">
+          <div class="kk-card"><div class="kk-eyebrow">BRAND-WISE SALES</div><div style="margin-top:14px"><div class="share-row"><span>Krushi Seeds</span><span class="num">₹74,200</span></div><div class="share-row"><span>fieldPRO Fertilizers</span><span class="num">₹61,900</span></div><div class="share-row"><span>Neem Gold Bio</span><span class="num">₹48,300</span></div><div class="share-row"><span>Others</span><span class="num">₹45,000</span></div></div></div>
+          <div class="kk-card kk-card--paper"><div class="kk-eyebrow">CASH COLLECTED</div><div class="kk-display" style="font-size:30px;margin:8px 0">₹1,92,300</div><div style="font-size:12px;color:var(--kk-earth)">UPI ₹71,400 · Cash ₹1,20,900</div></div>
+        </div>
+      </section>
+
+      <!-- AUTOMATIONS -->
+      <section class="view" id="v-automations">
+        <div class="kk-head"><div class="kk-eyebrow">LAZY / ON REQUEST · NO CRON ON INFINITYFREE</div><h1>Automations &amp; WhatsApp Drafts</h1></div>
+        <div class="kk-banner kk-banner--info"><b>Request-triggered drain.</b> Drafts are generated when you open the app (≤10 items / ≤2 s, throttled ≥60 s). Owner taps Send in WhatsApp — nothing is marked "sent" automatically.</div>
+        <div class="kk-card">
+          <div class="automation"><div><b>Daily Closing Summary</b><div class="kk-muted" style="font-size:12px">Generated on first request after closing time · wa.me draft</div></div><div class="toggle on"></div></div>
+          <div class="automation"><div><b>Auto Udhaar Reminders</b><div class="kk-muted" style="font-size:12px">Consent-gated (consent_whatsapp = 1) only</div></div><div class="toggle on"></div></div>
+          <div class="automation"><div><b>Expiry / FEFO Guard</b><div class="kk-muted" style="font-size:12px">Always active in billing transaction — cannot be disabled</div></div><div class="toggle on"></div></div>
+          <div class="automation"><div><b>Low-Stock Draft POs</b><div class="kk-muted" style="font-size:12px">Creates status=draft only; never auto-submits</div></div><div class="toggle"></div></div>
+          <div class="automation"><div><b>Crop-Season Campaigns</b><div class="kk-muted" style="font-size:12px">Opted-in farmers growing that crop only</div></div><div class="toggle"></div></div>
+        </div>
+        <div class="kk-card" style="margin-top:20px">
+          <div class="kk-eyebrow">OUTBOX &amp; DLQ</div>
+          <table class="kk-table" style="margin-top:10px"><thead><tr><th>Event</th><th>Status</th><th class="num">Attempts</th><th>Action</th></tr></thead><tbody>
+            <tr><td>udhaar.reminder · Sita Devi</td><td><span class="kk-pill kk-pill--info">draft ready</span></td><td class="num">0</td><td><button class="kk-btn kk-btn--sm">Open wa.me draft ↗</button></td></tr>
+            <tr><td>bill.created · KK-2026-000123</td><td><span class="kk-pill kk-pill--warn">dlq</span></td><td class="num">3</td><td><button class="kk-btn kk-btn--sm">Copy text</button></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section class="view" id="v-voice">
+        <div class="kk-head"><div class="kk-eyebrow">EN / हिंदी · BROWSER WEB SPEECH + TEXT</div><h1>Voice Enquiry</h1></div>
+        <div class="kk-card" style="max-width:720px">
+          <div style="display:flex;gap:10px"><input class="kk-input" value="Urea stock"/><button class="kk-btn kk-btn--primary">Ask</button><button class="kk-btn">🎙 Mic</button></div>
+          <div class="pills-row" style="margin-top:14px"><button class="cat">Urea stock</button><button class="cat">Near expiry</button><button class="cat">Rameshwar udhaar</button></div>
+          <div style="margin-top:16px;border-top:1px solid var(--kk-border);padding-top:16px">
+            <span class="kk-pill kk-pill--ok">STOCK CARD</span>
+            <h3 style="margin:10px 0 4px">Urea 45 kg · 210 kg available</h3>
+            <div class="kk-muted">FEFO batch B-204 · expiry 15 Mar 2027 · ₹265/kg · GST 5%</div>
+          </div>
+          <div class="mini-note">When voice/degraded, mic is hidden and text search continues — never fabricated answers.</div>
+        </div>
+      </section>
+
+      <!-- MINI-STORE -->
+      <section class="view" id="v-ministore">
+        <div class="kk-head"><div class="kk-eyebrow">FARMER STORE · 7-STEP FULFILMENT</div><h1>Digital Mini-Store</h1></div>
+        <div class="prod-grid" style="max-width:760px;margin-bottom:20px">
+          <div class="kk-card kk-card--paper"><div class="kk-eyebrow">PUBLISHED · ₹265 / KG</div><div class="kk-display" style="font-size:22px;margin:6px 0">Urea 45 kg</div><div style="font-size:12px;color:var(--kk-earth)">Krushi Seeds · 5% GST · 210 kg in stock</div></div>
+          <div class="kk-card kk-card--paper"><div class="kk-eyebrow">PUBLISHED · ₹320</div><div class="kk-display" style="font-size:22px;margin:6px 0">Neem Oil 1L</div><div style="font-size:12px;color:var(--kk-earth)">Neem Gold Bio · 8 units (≤45 days)</div></div>
+        </div>
+        <div class="kk-card">
+          <div class="kk-row"><div><div class="kk-eyebrow">ORDER MS-108 · SITA DEVI</div><h3 style="margin-top:4px">Prepared → Handover</h3></div><button class="kk-btn kk-btn--sm kk-btn--primary">Advance step →</button></div>
+          <div class="stepper" style="margin-top:16px"><span class="s done">1</span><span class="s done">2</span><span class="s done">3</span><span class="s done">4</span><span class="s done">5</span><span class="s">6</span><span class="s">7</span></div>
+          <div class="kk-eyebrow" style="margin-top:10px">ORDER RECEIVED · REVIEW · ACCEPTED · PREPARED · HANDOVER · COMPLETED</div>
+          <div class="mini-note">Every step is owner-confirmed; no automatic advancement.</div>
+        </div>
+      </section>
+
+      <!-- BACKUP -->
+      <section class="view" id="v-backup">
+        <div class="kk-head"><div class="kk-eyebrow">DISASTER RECOVERY · MANUAL EXPORT</div><h1>Backup</h1></div>
+        <div class="kk-card kk-card--paper" style="max-width:760px">
+          <div class="kk-display" style="font-size:28px">Export your shop, encrypted.</div>
+          <p style="color:var(--kk-earth);font-size:13px;max-width:560px">No cron or offsite agent on InfinityFree. Download an AES-256-GCM encrypted SQL dump daily and store it offsite. RPO = your last export; restore via phpMyAdmin (RTO ≤ 2 h).</p>
+          <div style="display:flex;gap:10px;align-items:center;max-width:420px"><input class="kk-input" type="password" placeholder="Backup passphrase"/><button class="kk-btn kk-btn--primary">Download</button></div>
+          <div class="kk-eyebrow" style="margin-top:18px">LAST EXPORT · 22 DEC 2026 · 1.4 GB / 5 GB DISK</div>
+          <div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:28%"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.getElementById('specBar').style.display = 'none';
+  document.getElementById('v-login').classList.toggle('active', id==='login');
+  document.getElementById('appShell').style.display = id==='login' ? 'none' : 'flex';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  var el=document.getElementById('v-'+id); if(el) el.classList.add('active');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active', a.dataset.go===id));
+  window.scrollTo(0,0);
+}
+function toggleOffline(){
+  var badge=document.getElementById('offlineBadge'), banner=document.getElementById('offlineBanner');
+  var off=badge.style.display==='none';
+  badge.style.display=off?'inline-flex':'none';
+  banner.style.display=off?'flex':'none';
+  document.getElementById('udhaarInput').disabled=off;
+  document.getElementById('netToggle').textContent=off?'Simulate online':'Simulate offline';
+  if(off) go('pos');
+}
+var lineNo=3;
+function addLine(){
+  var r=document.createElement('tr');
+  r.innerHTML='<td><b>Neem Gold Product</b><br/><span class="kk-eyebrow">B-121 · FEFO</span></td><td>21 Jan 2027</td><td>1</td><td class="num">₹320</td><td class="num">5%</td><td class="num">₹336.00</td></tr>';
+  document.getElementById('billRows').appendChild(r);
+}
+function saveBill(){ alert('Design preview only — Antigravity implements POST /v1/bills with BEGIN-equivalent InnoDB transaction, Idempotency-Key and client_bill_id dedupe.'); }
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+</script>
+</body>
+</html>
