@@ -1,0 +1,61 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-krushi_kendra}
+      MARIADB_USER: ${DB_USER:-kk_user}
+      MARIADB_PASSWORD: ${DB_PASS:-kk_pass}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  php:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html:z
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-krushi_kendra}
+      DB_USER: ${DB_USER:-kk_user}
+      DB_PASS: ${DB_PASS:-kk_pass}
+      APP_SECRET: ${APP_SECRET:-dev-secret-krushi-kendra-2026}
+      DEMO_MODE: ${DEMO_MODE:-true}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  central:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
+    volumes:
+      - .:/var/www/html:z
+    command: sh -c "sed -i 's#DocumentRoot /var/www/html[[:space:]]*$#DocumentRoot /var/www/html/central/public#' /etc/apache2/sites-available/000-default.conf && apache2-foreground"
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${CENTRAL_DB_NAME:-krushi_central}
+      DB_USER: ${DB_USER:-kk_user}
+      DB_PASS: ${DB_PASS:-kk_pass}
+      APP_SECRET: ${CENTRAL_APP_SECRET:-dev-central-secret-2026}
+      DEMO_MODE: ${DEMO_MODE:-true}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+volumes:
+  mariadb_data:
