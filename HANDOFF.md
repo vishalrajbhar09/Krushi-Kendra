@@ -2,7 +2,7 @@
 
 This guide takes a brand-new Windows machine from "downloaded the repo" to "both apps running in a browser". Follow it top to bottom.
 
-**Repo:** https://github.com/jainkavya08/Krushi-kendra (branch `main`)
+**Repo:** https://github.com/vishalrajbhar09/Krushi-Kendra.git (branch `main`)
 
 ---
 
