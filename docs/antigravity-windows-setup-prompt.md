@@ -28,7 +28,7 @@ from which URL. Confirm the Docker Desktop engine is actually running
 (`docker info` succeeds) — not just installed.
 
 STEP 1 — Code. If this workspace is not yet a checkout of
-https://github.com/jainkavya08/Krushi-kendra, clone it. Verify .gitattributes
+https://github.com/vishalrajbhar09/Krushi-Kendra.git, clone it. Verify .gitattributes
 exists (it protects Apache config files from Windows CRLF corruption).
 
 STEP 2 — Build BOTH frontends (required; the built UI is not in git):
