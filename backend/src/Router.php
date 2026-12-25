@@ -7,6 +7,7 @@ namespace KrushiKendra;
 use KrushiKendra\Api\AuthController;
 use KrushiKendra\Api\BillController;
 use KrushiKendra\Api\FarmerController;
+use KrushiKendra\Api\FarmerPortalController;
 use KrushiKendra\Api\FutureController;
 use KrushiKendra\Api\IntegrationController;
 use KrushiKendra\Api\MiniStoreController;
@@ -45,6 +46,14 @@ final class Router
         $headers = array_change_key_case($headers, CASE_LOWER);
         $cfg = $config ?? Config::fromEnv($_ENV + $_SERVER);
 
+        $isFarmerRoute = str_starts_with($path, '/v1/farmer/');
+        if ($ctx->role === 'farmer' && !$isFarmerRoute) {
+            throw new AppException('forbidden', 'Farmer sessions cannot access retailer endpoints', 403);
+        }
+        if ($ctx->role !== 'farmer' && $isFarmerRoute) {
+            throw new AppException('forbidden', 'Retailer sessions cannot access farmer portal endpoints', 403);
+        }
+
         // Request-triggered lazy job drain (>=60s throttle, <=10 items / <=2s), never blocking bill creation.
         if (!($method === 'POST' && str_starts_with($path, '/v1/bills'))) {
             try {
@@ -56,6 +65,22 @@ final class Router
 
         if ($method === 'GET' && $path === '/v1/auth/me') {
             return ['status' => 200, 'body' => AuthController::me($pdo, $ctx, $cfg)];
+        }
+
+        if ($method === 'GET' && $path === '/v1/farmer/me') {
+            return ['status' => 200, 'body' => FarmerPortalController::me($pdo, $ctx)];
+        }
+
+        if ($method === 'GET' && $path === '/v1/farmer/dashboard') {
+            return ['status' => 200, 'body' => FarmerPortalController::dashboard($pdo, $ctx)];
+        }
+
+        if ($method === 'GET' && $path === '/v1/farmer/bills') {
+            return ['status' => 200, 'body' => FarmerPortalController::bills($pdo, $ctx, $query)];
+        }
+
+        if ($method === 'GET' && $path === '/v1/farmer/schemes') {
+            return ['status' => 200, 'body' => FarmerPortalController::schemes($pdo, $ctx)];
         }
 
         if ($method === 'POST' && $path === '/v1/auth/demo-reset') {
@@ -276,6 +301,14 @@ final class Router
 
             if ($method === 'POST' && $path === '/v1/auth/logout') {
                 return ['status' => 200, 'body' => AuthController::logout()];
+            }
+
+            if ($method === 'POST' && $path === '/v1/farmer/auth/login') {
+                return ['status' => 200, 'body' => FarmerPortalController::login($pdo, $config, $body)];
+            }
+
+            if ($method === 'POST' && $path === '/v1/farmer/auth/logout') {
+                return ['status' => 200, 'body' => FarmerPortalController::logout()];
             }
 
             $ctx = ShopContext::fromRequest($pdo, $config, $headers, $cookies);

@@ -41,7 +41,10 @@ try {
         }
     }
 
-    if ($method === 'POST' && $path === '/v1/auth/login' && $result['status'] === 200 && isset($result['body']['token'])) {
+    $isAuthLogin = $method === 'POST' && ($path === '/v1/auth/login' || $path === '/v1/farmer/auth/login');
+    $isAuthLogout = $method === 'POST' && ($path === '/v1/auth/logout' || $path === '/v1/farmer/auth/logout');
+
+    if ($isAuthLogin && $result['status'] === 200 && isset($result['body']['token'])) {
         $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
         setcookie('kk_session', (string) $result['body']['token'], [
@@ -51,7 +54,7 @@ try {
             'samesite' => 'Lax',
             'secure' => $isHttps,
         ]);
-    } elseif ($method === 'POST' && $path === '/v1/auth/logout' && $result['status'] === 200) {
+    } elseif ($isAuthLogout && $result['status'] === 200) {
         setcookie('kk_session', '', [
             'expires' => time() - 3600,
             'path' => '/',

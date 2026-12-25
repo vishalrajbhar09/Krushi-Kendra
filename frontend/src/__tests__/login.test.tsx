@@ -1,6 +1,8 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import App from '../App';
+import { I18nProvider } from '../i18n';
+import { LoginPage } from '../pages/LoginPage';
 
 describe('Login & Dashboard shell', () => {
   beforeEach(() => {
@@ -81,6 +83,115 @@ describe('Login & Dashboard shell', () => {
     await waitFor(() => {
       expect(localStorage.getItem('kk_token')).toBe('tok_test_123');
       expect(screen.getByText('Today at the counter')).toBeInTheDocument();
+    });
+  });
+
+  test('staff mode is default', () => {
+    render(
+      <I18nProvider>
+        <LoginPage onLoginSuccess={vi.fn()} />
+      </I18nProvider>
+    );
+
+    expect(screen.getByRole('button', { name: 'Shop staff' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Farmer' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByLabelText('Username')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Mobile/i)).not.toBeInTheDocument();
+  });
+
+  test('farmer mode logs in via farmer endpoint', async () => {
+    const onLoginSuccess = vi.fn();
+    const fetchMock = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          token: 'tok_farmer_1',
+          shop_id: 'shop_1',
+          user_id: 'f_2',
+          username: '9811122334',
+          full_name: 'Sita Devi',
+          role: 'farmer',
+          demo_mode: true,
+          shop: { shop_id: 'shop_1', name: 'Krushi Kendra', owner_name: 'Kavya', gstin: '27AABCK1234F1Z5', licences: {} },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <I18nProvider>
+        <LoginPage onLoginSuccess={onLoginSuccess} />
+      </I18nProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Farmer' }));
+    fireEvent.change(screen.getByLabelText(/Mobile/i), { target: { value: '9811122334' } });
+    fireEvent.change(screen.getByLabelText(/^PIN$/i), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/v1/farmer/auth/login',
+        expect.objectContaining({ method: 'POST' })
+      );
+      expect(onLoginSuccess).toHaveBeenCalledWith(
+        expect.objectContaining({ role: 'farmer', user_id: 'f_2' })
+      );
+    });
+  });
+
+  test('first-login 422 invalid_pin reveals confirm field', async () => {
+    const onLoginSuccess = vi.fn();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: { code: 'invalid_pin', message: 'PIN must be 4 to 6 digits and confirmed', request_id: 'r1', retryable: false },
+          }),
+          { status: 422, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            token: 'tok_farmer_new',
+            shop_id: 'shop_1',
+            user_id: 'f_3',
+            username: '9822244556',
+            full_name: 'Mahesh Patil',
+            role: 'farmer',
+            demo_mode: true,
+            shop: { shop_id: 'shop_1', name: 'Krushi Kendra', owner_name: 'Kavya', gstin: '27AABCK1234F1Z5', licences: {} },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      );
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <I18nProvider>
+        <LoginPage onLoginSuccess={onLoginSuccess} />
+      </I18nProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Farmer' }));
+    fireEvent.change(screen.getByLabelText(/Mobile/i), { target: { value: '9822244556' } });
+    fireEvent.change(screen.getByLabelText(/^PIN$/i), { target: { value: '5678' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/Confirm PIN/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/Confirm PIN/i), { target: { value: '5678' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      const secondCallBody = JSON.parse(String((fetchMock.mock.calls[1][1] as RequestInit).body));
+      expect(secondCallBody).toEqual({ mobile: '9822244556', pin: '5678', pin_confirm: '5678' });
+      expect(onLoginSuccess).toHaveBeenCalledWith(expect.objectContaining({ role: 'farmer', user_id: 'f_3' }));
     });
   });
 });

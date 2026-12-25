@@ -79,6 +79,24 @@ final class Auth
             throw new AppException('unauthenticated', 'Session expired or incomplete', 401);
         }
 
+        if (($claims['role'] ?? '') === 'farmer') {
+            $fStmt = $pdo->prepare(
+                'SELECT farmer_id, shop_id FROM farmers WHERE farmer_id = ? AND shop_id = ? LIMIT 1'
+            );
+            $fStmt->execute([$userId, $shopId]);
+            $farmer = $fStmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!is_array($farmer)) {
+                throw new AppException('unauthenticated', 'Farmer session no longer valid', 401);
+            }
+
+            return new ShopContext(
+                shopId: (string) $farmer['shop_id'],
+                userId: (string) $farmer['farmer_id'],
+                role: 'farmer',
+            );
+        }
+
         $stmt = $pdo->prepare(
             'SELECT user_id, shop_id, role FROM users WHERE user_id = ? AND shop_id = ? LIMIT 1'
         );

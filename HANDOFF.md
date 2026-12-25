@@ -22,6 +22,7 @@ This guide takes a brand-new Windows machine from "downloaded the repo" to "both
 | App | Username | Password |
 |---|---|---|
 | Retailer (8080) | `owner` | `secret` |
+| Retailer farmer portal (8080) | mobile `9811122334` (Sita Devi) | PIN `1234` — first login for `9822244556` creates a PIN |
 | Central (8081) | `admin` | `secret` |
 | MariaDB (if needed) | `root` | `root_pass` (app user: `kk_user` / `kk_pass`) |
 
@@ -45,7 +46,7 @@ Notes:
 ## Step 1 — Get the code
 
 ```bash
-git clone https://github.com/vishalrajbhar09/Krushi-Kendra.git
+git clone https://github.com/jainkavya08/Krushi-kendra.git
 cd Krushi-kendra
 ```
 

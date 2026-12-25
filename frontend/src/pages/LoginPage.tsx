@@ -8,25 +8,47 @@ interface LoginPageProps {
 
 export function LoginPage({ onLoginSuccess }: LoginPageProps) {
   const { lang, setLang, t } = useI18n();
+  const [mode, setMode] = useState<'staff' | 'farmer'>('staff');
   const [username, setUsername] = useState('owner');
   const [password, setPassword] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [pin, setPin] = useState('');
+  const [pinConfirm, setPinConfirm] = useState('');
+  const [needsConfirm, setNeedsConfirm] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const switchMode = (nextMode: 'staff' | 'farmer') => {
+    setMode(nextMode);
+    setError('');
+    setNeedsConfirm(false);
+    setPinConfirm('');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
     try {
-      const session = await apiFetch<AuthSession>('/v1/auth/login', {
-        method: 'POST',
-        body: { username, password },
-        silentErrorToast: true,
-      });
+      const session =
+        mode === 'staff'
+          ? await apiFetch<AuthSession>('/v1/auth/login', {
+              method: 'POST',
+              body: { username, password },
+              silentErrorToast: true,
+            })
+          : await apiFetch<AuthSession>('/v1/farmer/auth/login', {
+              method: 'POST',
+              body: needsConfirm ? { mobile, pin, pin_confirm: pinConfirm } : { mobile, pin },
+              silentErrorToast: true,
+            });
       saveSession(session);
       onLoginSuccess(session);
     } catch (err) {
       if (err instanceof ApiError) {
+        if (mode === 'farmer' && err.code === 'invalid_pin') {
+          setNeedsConfirm(true);
+        }
         setError(`${err.code}: ${err.message}`);
       } else {
         setError('Unable to sign in');
@@ -68,9 +90,28 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
         <form className="login-card" onSubmit={handleSubmit}>
           <div className="kk-eyebrow">{t('login.eyebrow')}</div>
           <h1 style={{ margin: '8px 0 6px' }}>{t('login.title')}</h1>
-          <p className="kk-muted" style={{ margin: '0 0 24px' }}>
+          <p className="kk-muted" style={{ margin: '0 0 18px' }}>
             {t('login.subtitle')}
           </p>
+
+          <div className="pills-row" role="group" aria-label="Login mode" style={{ marginBottom: 16 }}>
+            <button
+              type="button"
+              className={`cat ${mode === 'staff' ? 'active' : ''}`}
+              aria-pressed={mode === 'staff'}
+              onClick={() => switchMode('staff')}
+            >
+              {t('login.modeStaff')}
+            </button>
+            <button
+              type="button"
+              className={`cat ${mode === 'farmer' ? 'active' : ''}`}
+              aria-pressed={mode === 'farmer'}
+              onClick={() => switchMode('farmer')}
+            >
+              {t('login.modeFarmer')}
+            </button>
+          </div>
 
           {error && (
             <div className="kk-banner kk-banner--danger" style={{ marginBottom: 16 }}>
@@ -78,30 +119,84 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
             </div>
           )}
 
-          <div className="field">
-            <label htmlFor="kk-username">{t('login.username')}</label>
-            <input
-              id="kk-username"
-              className="kk-input"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              autoComplete="username"
-              required
-            />
-          </div>
+          {mode === 'staff' ? (
+            <>
+              <div className="field">
+                <label htmlFor="kk-username">{t('login.username')}</label>
+                <input
+                  id="kk-username"
+                  className="kk-input"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username"
+                  required
+                />
+              </div>
 
-          <div className="field">
-            <label htmlFor="kk-password">{t('login.password')}</label>
-            <input
-              id="kk-password"
-              className="kk-input"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              required
-            />
-          </div>
+              <div className="field">
+                <label htmlFor="kk-password">{t('login.password')}</label>
+                <input
+                  id="kk-password"
+                  className="kk-input"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="field">
+                <label htmlFor="kk-mobile">{t('login.mobile')}</label>
+                <input
+                  id="kk-mobile"
+                  className="kk-input"
+                  inputMode="tel"
+                  value={mobile}
+                  onChange={(e) => setMobile(e.target.value)}
+                  autoComplete="tel"
+                  required
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="kk-pin">{t('login.pin')}</label>
+                <input
+                  id="kk-pin"
+                  className="kk-input"
+                  type="password"
+                  inputMode="numeric"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+
+              {needsConfirm && (
+                <>
+                  <p className="kk-muted" style={{ fontSize: 12, margin: '6px 0 10px' }}>
+                    {t('login.firstPinHint')}
+                  </p>
+                  <div className="field">
+                    <label htmlFor="kk-pin-confirm">{t('login.pinConfirm')}</label>
+                    <input
+                      id="kk-pin-confirm"
+                      className="kk-input"
+                      type="password"
+                      inputMode="numeric"
+                      value={pinConfirm}
+                      onChange={(e) => setPinConfirm(e.target.value)}
+                      autoComplete="new-password"
+                      required
+                    />
+                  </div>
+                </>
+              )}
+            </>
+          )}
 
           <div className="kk-row" style={{ margin: '18px 0 24px' }}>
             <span className="kk-eyebrow">{t('login.language')}</span>

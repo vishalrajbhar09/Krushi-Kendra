@@ -91,6 +91,8 @@ CREATE TABLE IF NOT EXISTS farmers (
     credit_limit DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     udhaar_balance DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     credit_hold TINYINT(1) NOT NULL DEFAULT 0,
+    pin_hash VARCHAR(255) NULL,
+    pin_set_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_farmers_mobile (shop_id, mobile),
     KEY idx_farmers_hold (shop_id, credit_hold)
@@ -308,4 +310,26 @@ CREATE TABLE IF NOT EXISTS automation_settings (
     enabled TINYINT(1) NOT NULL DEFAULT 1,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (shop_id, automation_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+    attempt_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    mobile VARCHAR(20) NOT NULL,
+    ip VARCHAR(45) NOT NULL DEFAULT '',
+    attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_attempts (mobile, ip, attempted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS schemes (
+    scheme_id VARCHAR(64) NOT NULL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    scope_type ENUM('brand', 'product') NOT NULL,
+    scope_id VARCHAR(64) NOT NULL,
+    scheme_type VARCHAR(64) NOT NULL,
+    value DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    starts_on DATE NOT NULL,
+    ends_on DATE NOT NULL,
+    highlight_eligible TINYINT(1) NOT NULL DEFAULT 1,
+    audience ENUM('shop', 'farmer') NOT NULL DEFAULT 'shop',
+    KEY idx_schemes_scope (scope_type, scope_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

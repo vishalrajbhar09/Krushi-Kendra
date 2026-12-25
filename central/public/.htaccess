@@ -1,0 +1,25 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+RewriteEngine On
+
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# API routes -> JSON front controller (must stay before the SPA rules)
+RewriteRule ^(health|v1(/.*)?|api(/.*)?)$ index.php [QSA,L]
+
+# SPA fallback for unknown browser paths. index.html and assets/ are copied
+# into this docroot by `npm run build` (central/frontend/package.json), so
+# DirectoryIndex serves index.html for bare / and assets resolve normally.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/index.html -f
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "^index\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(js|css|svg|png|woff2)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>

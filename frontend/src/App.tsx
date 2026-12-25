@@ -12,6 +12,7 @@ import { GuideTour } from './components/GuideTour';
 import { Layout } from './components/Layout';
 import type { AlertsData, ScreenId } from './components/NotificationBell';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { FarmerApp } from './farmer/FarmerApp';
 import { I18nProvider } from './i18n';
 import { AutomationsPage } from './pages/AutomationsPage';
 import { BackupPage } from './pages/BackupPage';
@@ -51,14 +52,15 @@ export default function App() {
 
   const handleLogout = useCallback(async () => {
     try {
-      await apiFetch('/v1/auth/logout', { method: 'POST', silentErrorToast: true });
+      const endpoint = session?.role === 'farmer' ? '/v1/farmer/auth/logout' : '/v1/auth/logout';
+      await apiFetch(endpoint, { method: 'POST', silentErrorToast: true });
     } catch {
       // Clear local session regardless of network state
     }
     clearSession();
     setSession(null);
     setActiveScreen('dashboard');
-  }, []);
+  }, [session?.role]);
 
   const handleAlertsLoaded = useCallback((next: AlertsData) => {
     setAlerts(next);
@@ -106,6 +108,14 @@ export default function App() {
         return <BackupPage />;
     }
   };
+
+  if (session?.role === 'farmer') {
+    return (
+      <I18nProvider>
+        <FarmerApp session={session} onLogout={() => void handleLogout()} />
+      </I18nProvider>
+    );
+  }
 
   return (
     <I18nProvider>

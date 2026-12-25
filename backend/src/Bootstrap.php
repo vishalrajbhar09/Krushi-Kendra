@@ -31,6 +31,9 @@ final class Bootstrap
                 $pdo->exec($stmt);
             }
         }
+
+        $pdo->exec('ALTER TABLE farmers ADD COLUMN IF NOT EXISTS pin_hash VARCHAR(255) NULL');
+        $pdo->exec('ALTER TABLE farmers ADD COLUMN IF NOT EXISTS pin_set_at DATETIME NULL');
     }
 
     public static function seedDemo(PDO $pdo): void
@@ -114,6 +117,13 @@ final class Bootstrap
             $farmerStmt->execute($f);
         }
 
+        // Seed demo PIN '1234' for f_1 & f_2 idempotently; f_3 remains NULL for first-login demo.
+        $demoPinHash = password_hash('1234', PASSWORD_DEFAULT);
+        $pdo->prepare(
+            "UPDATE farmers SET pin_hash = ?, pin_set_at = NOW()
+             WHERE shop_id = 'shop_1' AND farmer_id IN ('f_1', 'f_2') AND pin_hash IS NULL"
+        )->execute([$demoPinHash]);
+
         $suppliers = [
             ['sup_depot', 'shop_1', 'Company Direct Depot', 1, '1800112233'],
             ['sup_shree', 'shop_1', 'Shree Agro Distributors', 0, '9890011223'],
@@ -152,6 +162,25 @@ final class Bootstrap
         foreach ($automations as $a) {
             $autoStmt->execute($a);
         }
+
+        self::seedFarmerSchemes($pdo);
+    }
+
+    public static function seedFarmerSchemes(PDO $pdo): void
+    {
+        $schemes = [
+            ['sch_f_1', 'Kisan Combo — 10% off Urea + Pesticide', 'brand', 'Krushi Urea', 'combo_discount_pct', 10.00, 1, 'farmer'],
+            ['sch_f_2', 'MRP Cashback ₹20 on 5 kg', 'product', 'p_1', 'cashback_flat', 20.00, 1, 'farmer'],
+            ['sch_s_1', 'Bulk Slab — ₹5/bag off on 50+ bags', 'brand', 'Krushi Urea', 'flat_discount', 5.00, 1, 'shop'],
+        ];
+        $stmt = $pdo->prepare(
+            "INSERT IGNORE INTO schemes
+             (scheme_id, title, scope_type, scope_id, scheme_type, value, starts_on, ends_on, highlight_eligible, audience)
+             VALUES (?, ?, ?, ?, ?, ?, DATE_SUB(CURDATE(), INTERVAL 1 DAY), DATE_ADD(CURDATE(), INTERVAL 30 DAY), ?, ?)"
+        );
+        foreach ($schemes as $s) {
+            $stmt->execute($s);
+        }
     }
 
     public static function resetDemoData(PDO $pdo): void
@@ -177,6 +206,8 @@ final class Bootstrap
             'audit_log',
             'mini_store_orders',
             'automation_settings',
+            'login_attempts',
+            'schemes',
         ];
 
         foreach ($tables as $table) {
